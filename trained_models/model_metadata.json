@@ -1,0 +1,275 @@
+{
+  "model_version": "v2.0-20261219",
+  "selected_model": "Gradient Boosting Regressor",
+  "selection_criterion": "Lowest 5-fold Cross-Validation RMSE on training split",
+  "trained_at_utc": "2026-12-19T04:19:52.166752+00:00",
+  "dataset_path": "dataset/campus_placement_synthetic.csv",
+  "is_synthetic_dataset": true,
+  "dataset_provenance": "SYNTHETIC DEMONSTRATION DATASET \u2014 Programmatically generated for development, testing, and educational illustration. Does not represent real college placement records or verified market salary guarantees.",
+  "cleaning_report": {
+    "initial_rows": 1205,
+    "cleaned_rows": 1200,
+    "duplicates_removed": 5,
+    "invalid_branch_rows_removed": 0,
+    "out_of_range_rows_removed": 0,
+    "missing_values_imputed_in_pipeline": 19
+  },
+  "dataset_stats": {
+    "row_count": 1200,
+    "train_rows": 960,
+    "test_rows": 240,
+    "avg_package_lpa": 15.74,
+    "median_package_lpa": 14.98,
+    "min_package_lpa": 4.39,
+    "max_package_lpa": 36.14,
+    "std_package_lpa": 5.55,
+    "branch_distribution": {
+      "CSE": 346,
+      "IT": 193,
+      "AI/DS": 175,
+      "ECE": 135,
+      "EEE": 100,
+      "Mechanical": 108,
+      "Civil": 78,
+      "Chemical": 65
+    }
+  },
+  "raw_features": [
+    "tenth_percentage",
+    "twelfth_percentage",
+    "cgpa",
+    "graduation_year",
+    "programming_score",
+    "dsa_score",
+    "db_score",
+    "web_dev_score",
+    "ai_ml_score",
+    "projects_count",
+    "certifications_count",
+    "internship_count",
+    "internship_duration_months",
+    "aptitude_score",
+    "communication_score",
+    "extracurricular_score",
+    "branch"
+  ],
+  "reference_profile": {
+    "tenth_percentage": 80.7,
+    "twelfth_percentage": 80.25,
+    "cgpa": 7.38,
+    "graduation_year": 2025.0,
+    "programming_score": 66.05,
+    "dsa_score": 60.35,
+    "db_score": 60.5,
+    "web_dev_score": 56.95,
+    "ai_ml_score": 49.9,
+    "projects_count": 3.0,
+    "certifications_count": 2.0,
+    "internship_count": 1.0,
+    "internship_duration_months": 2.55,
+    "aptitude_score": 66.4,
+    "communication_score": 68.0,
+    "extracurricular_score": 56.6,
+    "branch": "CSE"
+  },
+  "model_comparison": [
+    {
+      "model_name": "Linear Regression",
+      "cv_metrics": {
+        "cv_r2_mean": 0.917,
+        "cv_r2_std": 0.0054,
+        "cv_mae_mean": 1.2448,
+        "cv_rmse_mean": 1.5962
+      },
+      "test_metrics": {
+        "mae": 1.2493,
+        "mse": 2.54,
+        "rmse": 1.5937,
+        "r2": 0.9167,
+        "residual_std": 1.5903
+      },
+      "is_selected": false
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "cv_metrics": {
+        "cv_r2_mean": 0.8789,
+        "cv_r2_std": 0.014,
+        "cv_mae_mean": 1.4729,
+        "cv_rmse_mean": 1.924
+      },
+      "test_metrics": {
+        "mae": 1.3752,
+        "mse": 3.5083,
+        "rmse": 1.873,
+        "r2": 0.8849,
+        "residual_std": 1.8764
+      },
+      "is_selected": false
+    },
+    {
+      "model_name": "Gradient Boosting Regressor",
+      "cv_metrics": {
+        "cv_r2_mean": 0.9188,
+        "cv_r2_std": 0.0068,
+        "cv_mae_mean": 1.2326,
+        "cv_rmse_mean": 1.5772
+      },
+      "test_metrics": {
+        "mae": 1.1862,
+        "mse": 2.2865,
+        "rmse": 1.5121,
+        "r2": 0.925,
+        "residual_std": 1.515
+      },
+      "is_selected": true
+    }
+  ],
+  "selected_metrics": {
+    "model_name": "Gradient Boosting Regressor",
+    "cv_metrics": {
+      "cv_r2_mean": 0.9188,
+      "cv_r2_std": 0.0068,
+      "cv_mae_mean": 1.2326,
+      "cv_rmse_mean": 1.5772
+    },
+    "test_metrics": {
+      "mae": 1.1862,
+      "mse": 2.2865,
+      "rmse": 1.5121,
+      "r2": 0.925,
+      "residual_std": 1.515
+    },
+    "is_selected": true
+  },
+  "interval_method": "Approximate \u00b11.28 \u00d7 held-out residual std (roughly 80% empirical band under normal errors; not a guaranteed offer range).",
+  "residual_std_lpa": 1.515,
+  "feature_importance": [
+    {
+      "feature": "branch",
+      "label": "Engineering Branch",
+      "importance": 0.3902,
+      "raw_r2_drop": 0.2901,
+      "std": 0.0283
+    },
+    {
+      "feature": "internship_count",
+      "label": "Internship Count",
+      "importance": 0.3429,
+      "raw_r2_drop": 0.2549,
+      "std": 0.0191
+    },
+    {
+      "feature": "projects_count",
+      "label": "Projects Count",
+      "importance": 0.1059,
+      "raw_r2_drop": 0.0787,
+      "std": 0.0067
+    },
+    {
+      "feature": "dsa_score",
+      "label": "DSA Proficiency",
+      "importance": 0.0572,
+      "raw_r2_drop": 0.0425,
+      "std": 0.008
+    },
+    {
+      "feature": "internship_duration_months",
+      "label": "Internship Duration (mo)",
+      "importance": 0.0553,
+      "raw_r2_drop": 0.0411,
+      "std": 0.0057
+    },
+    {
+      "feature": "programming_score",
+      "label": "Programming Skills",
+      "importance": 0.0123,
+      "raw_r2_drop": 0.0091,
+      "std": 0.0049
+    },
+    {
+      "feature": "cgpa",
+      "label": "Graduation CGPA",
+      "importance": 0.0104,
+      "raw_r2_drop": 0.0077,
+      "std": 0.0031
+    },
+    {
+      "feature": "graduation_year",
+      "label": "Graduation Year",
+      "importance": 0.0098,
+      "raw_r2_drop": 0.0073,
+      "std": 0.0012
+    },
+    {
+      "feature": "certifications_count",
+      "label": "Certifications",
+      "importance": 0.0047,
+      "raw_r2_drop": 0.0035,
+      "std": 0.0034
+    },
+    {
+      "feature": "ai_ml_score",
+      "label": "AI/ML Knowledge",
+      "importance": 0.0041,
+      "raw_r2_drop": 0.003,
+      "std": 0.0037
+    },
+    {
+      "feature": "db_score",
+      "label": "Database & SQL",
+      "importance": 0.0024,
+      "raw_r2_drop": 0.0018,
+      "std": 0.002
+    },
+    {
+      "feature": "twelfth_percentage",
+      "label": "12th Percentage",
+      "importance": 0.0017,
+      "raw_r2_drop": 0.0013,
+      "std": 0.0003
+    },
+    {
+      "feature": "aptitude_score",
+      "label": "Aptitude Score",
+      "importance": 0.0014,
+      "raw_r2_drop": 0.001,
+      "std": 0.0011
+    },
+    {
+      "feature": "extracurricular_score",
+      "label": "Extracurriculars",
+      "importance": 0.001,
+      "raw_r2_drop": 0.0008,
+      "std": 0.0019
+    },
+    {
+      "feature": "tenth_percentage",
+      "label": "10th Percentage",
+      "importance": 0.0006,
+      "raw_r2_drop": 0.0005,
+      "std": 0.001
+    },
+    {
+      "feature": "web_dev_score",
+      "label": "Web Development",
+      "importance": 0.0,
+      "raw_r2_drop": -0.001,
+      "std": 0.002
+    },
+    {
+      "feature": "communication_score",
+      "label": "Communication Score",
+      "importance": 0.0,
+      "raw_r2_drop": -0.0001,
+      "std": 0.0009
+    }
+  ],
+  "offline_reports": [
+    "reports\\salary_distribution.png",
+    "reports\\model_comparison.png",
+    "reports\\feature_importance.png",
+    "reports\\residuals_analysis.png",
+    "reports\\correlation_heatmap.png"
+  ]
+}

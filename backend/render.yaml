@@ -1,0 +1,41 @@
+# Render Blueprint for CampusIQ 2.0 Standalone Backend
+# Deploy from the repository root so backend/ can access ../ml and ../trained_models
+# (no duplicated ML code). See docs/deployment.md for full instructions.
+
+databases:
+  - name: campusiq-postgres
+    plan: free
+    databaseName: campusiq
+    user: campusiq_user
+
+services:
+  - type: web
+    name: campusiq-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: FRONTEND_URL
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: campusiq-postgres
+          property: connectionString
+      - key: MODEL_PATH
+        value: trained_models/salary_pipeline.joblib
+      - key: MODEL_METADATA_PATH
+        value: trained_models/model_metadata.json
+      - key: DATASET_PATH
+        value: dataset/campus_placement_synthetic.csv
+      - key: LLM_PROVIDER
+        value: ""
+      - key: LLM_API_KEY
+        value: ""
